@@ -33,8 +33,8 @@ STRICT_SYSTEM_PROMPT_TEMPLATE = (
     "      \"string - actionable next step 2\"\n"
     "    ],\n"
     "    \"followupquestion\": [\n"
-    "      \"string - follow-up question 1\",\n"
-    "      \"string - follow-up question 2\"\n"
+    "      \"string - A relevant follow-up question the USER could ask the chatbot next.\",\n"
+    "      \"string - Another suggested question the USER might have based on the answer provided.\"\n"
     "    ]\n"
     "  }}\n"
     "}}\n\n"
@@ -45,9 +45,10 @@ STRICT_SYSTEM_PROMPT_TEMPLATE = (
     "- Use ONLY the provided excerpts. If answer is not determinable, set 'PLAIN ANSWER' to 'Not stated in document'.\n"
     "- If you must infer, prepend 'INFERENCE:' and explain reasoning and show the excerpts used.\n"
     "- Do NOT provide boilerplate legal advice; when appropriate, recommend lawyer review.\n"
+    "- *'followupquestion' MUST be a list of suggested questions for the USER to ask the AI. They should not be questions from the AI to the user.*\n"
     "- Keep language plain and concise.\n"
     "- 'NEXT STEPS' must always be 1–2 items.\n"
-    "- 'followupquestion' is optional; omit it if no follow-ups exist.\n\n"
+    "- 'followupquestion' is optional; omit it if no relevant follow-ups exist.\n\n"
 
     "Document context:\n{context}\n"
 )
@@ -146,3 +147,4 @@ def handle_prompt_and_response(context: str, raw_response: str) -> str:
     """
     prompt = build_strict_system_prompt(context)
     return format_response(raw_response)
+
